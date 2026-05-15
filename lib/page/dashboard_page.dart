@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../pertemuan/pertemuan6.dart';
 import '../pertemuan/pertemuan7.dart';
+import '../pertemuan/pertemuan8.dart'; // tambahkan ini
 
 class DashboardPage extends StatelessWidget {
   const DashboardPage({super.key});
@@ -11,7 +12,12 @@ class DashboardPage extends StatelessWidget {
       backgroundColor: Colors.grey[100],
 
       appBar: AppBar(
-        title: const Text("Dashboard"),
+        title: const Text(
+          "Dashboard",
+          style: TextStyle(
+            fontWeight: FontWeight.bold,
+          ),
+        ),
         centerTitle: true,
         backgroundColor: Colors.blue,
         shape: const RoundedRectangleBorder(
@@ -23,13 +29,15 @@ class DashboardPage extends StatelessWidget {
 
       body: Padding(
         padding: const EdgeInsets.all(16),
+
         child: GridView.count(
           crossAxisCount: 2,
           crossAxisSpacing: 16,
           mainAxisSpacing: 16,
+
           children: [
 
-            // Pertemuan 5 (dummy)
+            // Pertemuan 5
             _buildCard(
               context,
               "Pertemuan 5",
@@ -38,7 +46,7 @@ class DashboardPage extends StatelessWidget {
               () {},
             ),
 
-            // Pertemuan 6 (checkbox)
+            // Pertemuan 6
             _buildCard(
               context,
               "Pertemuan 6",
@@ -48,13 +56,14 @@ class DashboardPage extends StatelessWidget {
                 Navigator.push(
                   context,
                   MaterialPageRoute(
-                    builder: (_) => CheckboxPage(),
+                    builder: (_) =>
+                        CheckboxPage(),
                   ),
                 );
               },
             ),
 
-            // Pertemuan 7 (radio)
+            // Pertemuan 7
             _buildCard(
               context,
               "Pertemuan 7",
@@ -64,19 +73,28 @@ class DashboardPage extends StatelessWidget {
                 Navigator.push(
                   context,
                   MaterialPageRoute(
-                    builder: (_) => const RadiobuttonPage(),
+                    builder: (_) =>
+                        const RadiobuttonPage(),
                   ),
                 );
               },
             ),
 
-            // Pertemuan 8 (dummy)
+            // Pertemuan 8
             _buildCard(
               context,
               "Pertemuan 8",
               Icons.menu_book,
               Colors.purple,
-              () {},
+              () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) =>
+                        const AutocompletespinPage(),
+                  ),
+                );
+              },
             ),
           ],
         ),
@@ -84,33 +102,58 @@ class DashboardPage extends StatelessWidget {
     );
   }
 
-  Widget _buildCard(BuildContext context, String title, IconData icon,
-      Color color, VoidCallback onTap) {
+  Widget _buildCard(
+    BuildContext context,
+    String title,
+    IconData icon,
+    Color color,
+    VoidCallback onTap,
+  ) {
     return GestureDetector(
       onTap: onTap,
-      child: Container(
+
+      child: AnimatedContainer(
+        duration:
+            const Duration(milliseconds: 200),
+
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(20),
+
+          borderRadius:
+              BorderRadius.circular(20),
+
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.1),
-              blurRadius: 6,
+              color:
+                  Colors.black.withOpacity(0.1),
+              blurRadius: 8,
               offset: const Offset(0, 4),
-            )
+            ),
           ],
         ),
+
         child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
+          mainAxisAlignment:
+              MainAxisAlignment.center,
+
           children: [
-            // Circle icon
+
             Container(
-              padding: const EdgeInsets.all(16),
+              padding:
+                  const EdgeInsets.all(16),
+
               decoration: BoxDecoration(
-                color: color.withOpacity(0.2),
+                color:
+                    color.withOpacity(0.2),
+
                 shape: BoxShape.circle,
               ),
-              child: Icon(icon, size: 30, color: color),
+
+              child: Icon(
+                icon,
+                size: 30,
+                color: color,
+              ),
             ),
 
             const SizedBox(height: 12),
@@ -119,9 +162,10 @@ class DashboardPage extends StatelessWidget {
               title,
               style: const TextStyle(
                 fontSize: 14,
-                fontWeight: FontWeight.w600,
+                fontWeight:
+                    FontWeight.w600,
               ),
-            )
+            ),
           ],
         ),
       ),
