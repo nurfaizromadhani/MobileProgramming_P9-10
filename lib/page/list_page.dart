@@ -1,53 +1,73 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_project_2/main.dart';
 import 'package:flutter_project_2/page/pertemuan_page.dart';
-import 'package:flutter_project_2/page/profile_page.dart';
 
 class ListPage extends StatefulWidget {
-  ListPage({super.key});
+  const ListPage({super.key});
 
   @override
   State<ListPage> createState() => _ListPageState();
 }
 
 class _ListPageState extends State<ListPage> {
-  List<Widget> _page = [ProfilePage(), ListPage()];
-
-  List<Pertemuan> pertemuan = [
-    Pertemuan(title: 'Pertemuan 1', subtitle: 'Pengenalan Android'),
-    Pertemuan(title: 'Pertemuan 2', subtitle: 'Widget & Button'),
-    Pertemuan(title: 'Pertemuan 3', subtitle: 'Activity & Intent'),
-    Pertemuan(title: 'Pertemuan 4', subtitle: 'Toast & AlertDialog'),
-    Pertemuan(title: 'Pertemuan 5', subtitle: 'ListView'),
-    Pertemuan(title: 'Pertemuan 6', subtitle: 'Checkbox'),
-    Pertemuan(title: 'Pertemuan 7', subtitle: 'Radio Button'),
+  final List<Pertemuan> pertemuanList = [
+    const Pertemuan(
+      title: 'Pertemuan 1',
+      subtitle: 'Pengenalan Android',
+    ),
+    const Pertemuan(
+      title: 'Pertemuan 2',
+      subtitle: 'Widget & Button',
+    ),
+    const Pertemuan(
+      title: 'Pertemuan 3',
+      subtitle: 'Activity & Intent',
+    ),
+    const Pertemuan(
+      title: 'Pertemuan 4',
+      subtitle: 'Toast & AlertDialog',
+    ),
+    const Pertemuan(
+      title: 'Pertemuan 5',
+      subtitle: 'ListView',
+    ),
+    const Pertemuan(
+      title: 'Pertemuan 6',
+      subtitle: 'Checkbox',
+    ),
+    const Pertemuan(
+      title: 'Pertemuan 7',
+      subtitle: 'Radio Button',
+    ),
   ];
-
-  int currentPage = 0;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text("Pertemuan 5"),
+        title: const Text('Daftar Pertemuan'),
         backgroundColor: Colors.blueAccent,
       ),
       body: ListView.builder(
-        itemCount: pertemuan.length,
+        itemCount: pertemuanList.length,
         itemBuilder: (context, index) {
-          final Pertemuan = pertemuan[index];
+          final item = pertemuanList[index];
 
           return Card(
+            margin: const EdgeInsets.symmetric(
+              horizontal: 12,
+              vertical: 6,
+            ),
             child: ListTile(
-              leading: Icon(Icons.list),
-              title: Text(Pertemuan.title),
-              subtitle: Text(Pertemuan.subtitle),
-              trailing: Icon(Icons.chevron_right),
+              leading: const Icon(Icons.list),
+              title: Text(item.title),
+              subtitle: Text(item.subtitle),
+              trailing: const Icon(Icons.chevron_right),
               onTap: () {
-                Navigator.of(context).push(
+                Navigator.push(
+                  context,
                   MaterialPageRoute(
                     builder: (context) =>
-                        PertemuanPage(pertemuan: Pertemuan),
+                        PertemuanPage(pertemuan: item),
                   ),
                 );
               },
@@ -63,5 +83,8 @@ class Pertemuan {
   final String title;
   final String subtitle;
 
-  Pertemuan({required this.title, required this.subtitle});
+  const Pertemuan({
+    required this.title,
+    required this.subtitle,
+  });
 }

@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import '../pertemuan/pertemuan6.dart';
 import '../pertemuan/pertemuan7.dart';
-import '../pertemuan/pertemuan8.dart'; // tambahkan ini
+import '../pertemuan/pertemuan8.dart';
+import '../pertemuan/pertemuan9.dart';
 
 class DashboardPage extends StatelessWidget {
   const DashboardPage({super.key});
@@ -10,7 +11,6 @@ class DashboardPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.grey[100],
-
       appBar: AppBar(
         title: const Text(
           "Dashboard",
@@ -26,17 +26,13 @@ class DashboardPage extends StatelessWidget {
           ),
         ),
       ),
-
       body: Padding(
         padding: const EdgeInsets.all(16),
-
         child: GridView.count(
           crossAxisCount: 2,
           crossAxisSpacing: 16,
           mainAxisSpacing: 16,
-
           children: [
-
             // Pertemuan 5
             _buildCard(
               context,
@@ -56,8 +52,7 @@ class DashboardPage extends StatelessWidget {
                 Navigator.push(
                   context,
                   MaterialPageRoute(
-                    builder: (_) =>
-                        CheckboxPage(),
+                    builder: (_) => CheckboxPage(),
                   ),
                 );
               },
@@ -73,8 +68,7 @@ class DashboardPage extends StatelessWidget {
                 Navigator.push(
                   context,
                   MaterialPageRoute(
-                    builder: (_) =>
-                        const RadiobuttonPage(),
+                    builder: (_) => const RadiobuttonPage(),
                   ),
                 );
               },
@@ -90,8 +84,23 @@ class DashboardPage extends StatelessWidget {
                 Navigator.push(
                   context,
                   MaterialPageRoute(
-                    builder: (_) =>
-                        const AutocompletespinPage(),
+                    builder: (_) => const AutocompletespinPage(),
+                  ),
+                );
+              },
+            ),
+
+            // Pertemuan 9
+            _buildCard(
+              context,
+              "Pertemuan 9",
+              Icons.event,
+              Colors.red,
+              () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => const Pertemuan9Page(),
                   ),
                 );
               },
@@ -111,59 +120,40 @@ class DashboardPage extends StatelessWidget {
   ) {
     return GestureDetector(
       onTap: onTap,
-
       child: AnimatedContainer(
-        duration:
-            const Duration(milliseconds: 200),
-
+        duration: const Duration(milliseconds: 200),
         decoration: BoxDecoration(
           color: Colors.white,
-
-          borderRadius:
-              BorderRadius.circular(20),
-
+          borderRadius: BorderRadius.circular(20),
           boxShadow: [
             BoxShadow(
-              color:
-                  Colors.black.withOpacity(0.1),
+              color: Colors.black.withValues(alpha: 0.1),
               blurRadius: 8,
               offset: const Offset(0, 4),
             ),
           ],
         ),
-
         child: Column(
-          mainAxisAlignment:
-              MainAxisAlignment.center,
-
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
-
             Container(
-              padding:
-                  const EdgeInsets.all(16),
-
+              padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color:
-                    color.withOpacity(0.2),
-
+                color: color.withValues(alpha: 0.2),
                 shape: BoxShape.circle,
               ),
-
               child: Icon(
                 icon,
                 size: 30,
                 color: color,
               ),
             ),
-
             const SizedBox(height: 12),
-
             Text(
               title,
               style: const TextStyle(
                 fontSize: 14,
-                fontWeight:
-                    FontWeight.w600,
+                fontWeight: FontWeight.w600,
               ),
             ),
           ],
